@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Root Variables ── */
+:root {
+  --brand: #ff4c24;
+  --brand-glow: rgba(255, 76, 36, 0.25);
+  --ink: #1a1a2e;
+  --muted: #6b7280;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --radius: 100px;
+}
+
+/* ── Navbar Shell ── */
+.navbar {
+  position: sticky;
+  top: 16px;
+  z-index: 1000;
+  margin: 16px 24px 0;
+  padding: 0 28px;
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.9);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.navbar:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+/* ── Logo ── */
+.navbar h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.navbar h2 span {
+  color: var(--brand);
+}
+
+.navbar h2:hover {
+  color: var(--brand);
+}
+
+/* ── Menu ── */
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-menu a {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 7px 16px;
+  border-radius: 50px;
+  position: relative;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.navbar-menu a:hover {
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.navbar-menu a.active {
+  color: var(--brand);
+  background: rgba(255, 76, 36, 0.08);
+  font-weight: 600;
+}
+
+/* Active dot indicator */
+.navbar-menu a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: var(--brand);
+  border-radius: 50%;
+}
+
+/* ── Right Section ── */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Icon button wrapper */
+.navbar-icon-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.navbar-icon-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  transform: scale(1.08);
+}
+
+.navbar-right img {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+/* ── Cart Icon ── */
+.navbar-search-icon {
+  position: relative;
+}
+
+.navbar-search-icon .dot {
+  position: absolute;
+  min-width: 9px;
+  min-height: 9px;
+  background: var(--brand);
+  border-radius: 50%;
+  top: -2px;
+  right: -2px;
+  border: 2px solid white;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ── Sign In Button ── */
+.navbar button {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  background: var(--brand);
+  border: none;
+  padding: 10px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 4px 14px var(--brand-glow);
+  margin-left: 8px;
+}
+
+.navbar button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px var(--brand-glow);
+  background: #ff3910;
+}
+
+.navbar button:active {
+  transform: translateY(0);
+}
+
+/* ── Scroll Shadow ── */
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1050px) {
+  .navbar {
+    margin: 12px 16px 0;
+    padding: 0 20px;
+  }
+
+  .navbar-menu {
+    gap: 2px;
+  }
+
+  .navbar-menu a {
+    font-size: 14px;
+    padding: 7px 12px;
+  }
+
+  .navbar button {
+    padding: 9px 18px;
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar-menu a {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 750px) {
+  .navbar-menu {
+    display: none;
+  }
+
+  .navbar {
+    margin: 10px 12px 0;
+  }
+
+  .navbar h2 {
+    font-size: 1.2rem;
+  }
+}
